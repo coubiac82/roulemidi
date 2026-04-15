@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Roulemidi">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAFpklEQVR4nO3dy1LjMBBG4Q41j8ASeFNWvClkyTswiykzxvgiWZLV/et8u5migiOddETC5WZOPD29fPW+BpS5399vva+h2wUQsL4egV/6CYl4XFfF3fyTEDGWWsbd7IYJGUdahF39BgkZuWqG/VDrhsyIGefU7KbKI4OQUUvptC6e0MSMmkp7KgqamNFCSVenxjsh4yq5R5DsCU3MuFJub1lBEzN6yOkuOWhiRk+p/VV9HRroLSlopjM8SOnwMGhihidHPe4GTczwaK9LztCQshk00xmebfW5GjQxI4K1TjlyQMqvoJnOiGTZKxMaUn4EzXRGRPNumdCQQtCQ8h00xw1ENvXLhIYUgoaUmxnHDehgQkMKQUMKQUPKA+dnKGFCQwpBQwpBQwpBQwpBQ8qf3hfQ28fb549/P78+Hn7M1sel3t7Zayu9vREwoSGFoCGFoCGFoCGFoCGFoCGFoCGFoCGFoCFl+HcKa1l7V2/v/9fwLmA5gj4pJ9Setzkagt7hMbDpmpjm626j/wiWx2hzEfd/TGgB8wfl6HEPPaEVpvOWUcMeLuhWEU8BlXw/dOtrG8EwR47asbSIZHmbta55pC8kh3hjpSQMbxHU/gkYNdIT+uwGeot4aX59ufdRfVpLBq00kY+cjVs1bLkjxwhPq1ueXx+zA1VbL6kJnbo5JU/ZEeTev4+3T5lJLTGhP94+T8U8gtT7m7OGnoUPOifk0WKe5Nz36FGHDjpl8UcOeSl1LSJHHTbo1Jjxm3LUIYM+Wmym8rGUNYoYdbigU2JGOrWoQwVNzG0oRR0maGJuSyVqiTdWSmKu/UCI/MB6fn0ME+6WEBN6b5EjB+TR3npGiN190MR8vchRuw8ayOE6aKZzP1GntNugibm/iFG7DRo4I1zQTOdrRVtvl0F7fTrDTx73yWXQW6JNCxWR1t1d0B4f9djmbb/cBb0l0pRQFGX9wwQNpCBoSHEVtLfzGNJ42jdXQW+Jcn5TF2EfQgQNpCJoSCFoSCFoSCFoSCFoSCFoSCFoSAkRtKd3okYWYR9cBR3hnSj85mnfXAUNlCJoSAkTdITzm7Io6+8uaE/nMRzztl/ugt4TZUqoibTuLoP29qjHOo/75DLoPZGmhYJo6x0uaGCP26Aj/qJANRF/YabboM2IuqeIMZs5DxrI5T5opvT1ok5nswBBmxH1lSLHbBYk6CNEXYfCOoYJWuUPQ3ql8odNwwRtRtStqMRsFixoM6KuTSlms4BBm6VFTdj7UtYoWsxmQYM2S1tsol6Xsi4RYzYLHLRZetSE/U/qWkSN2Sx40Gbpiz9y2Dn3PXLMZgJBm/3bhJywR5ITcvSYzcz+9L6Amp5fH5M2cP4xCpu4lPugVVoDiQk9l7s5SkeRM/dFKWYzsQk9mTYpZ3OjTu2zD8ZI9zGHZNCTM2EvP97jxpc8o3i8PzXJHTnWlGyit+MIMe+7PT29fPW+iCu1CrRGLJ6vLYrhgp7zNn1rGiniuaGDniiFPWrIE4JeiBj36BHPEfQOz3ET8TqCTuApbELeJ/06dEvLsGpE3+I2R0PQlTA5fRjijRWMg6AhhaAhhaAhhaAhhaAhhaAhhaAhhaAhhe/lgBQmNKQQNKQQNKQQNKQQNKQ83O/vt94XAdTChIYUgoYUgoaUBzMzztFQcL+/35jQkELQkPIdNMcORDb1y4SGFIKGlB9Bc+xARPNumdCQ8itopjQiWfbKhIaU1aCZ0ohgrdPNCU3U8GyrT44ckLIbNFMaHu11eTihiRqeHPWYdOQganiQ0iFnaEhJDpopjZ5S+8ua0ESNHnK6yz5yEDWulNtbUZz85lK0cnZwFn1RyLRGCyVdFb/KQdSoqbSnqjFyBMFZtQZj1dehmdY4o2Y3zQJkWuNIiwHYfKISNpZaPpNfekQg7nFddRztduYlbn09vqb6C2lARCNFTvGkAAAAAElFTkSuQmCC">
+<title>Roulemidi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+:root{
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif;
+  --radius:18px;
+  --safe-top:env(safe-area-inset-top,44px);
+  --safe-bottom:env(safe-area-inset-bottom,34px);
+}
+
+/* ── LIGHT ── */
+[data-theme="light"]{
+  --bg:#f5f5f7;
+  --card:#ffffff;
+  --card-emoji-bg:linear-gradient(135deg,#f8f8fc 60%,#e8e8f0 100%);
+  --modal-emoji-bg:linear-gradient(135deg,#f0f0f8 60%,#e0e0ee 100%);
+  --text:#1d1d1f;
+  --text2:#6e6e73;
+  --text3:#aeaeb2;
+  --sep:rgba(0,0,0,0.06);
+  --sep2:#d2d2d7;
+  --pill-bg:#e8e8ed;
+  --pill-hover:#dddde5;
+  --tag-bg:#f0f0f5;
+  --input-bg:#ffffff;
+  --input-border:#d2d2d7;
+  --modal-close-bg:#f0f0f5;
+  --shadow:0 2px 20px rgba(0,0,0,0.08);
+  --shadow-hover:0 8px 40px rgba(0,0,0,0.14);
+  --shadow-modal:0 24px 80px rgba(0,0,0,0.2);
+  --nav-bg:rgba(245,245,247,0.88);
+  --accent:#0071e3;
+  --accent-hover:#0077ed;
+  --accent-text:#fff;
+  --green-bg:#e6f9ec;--green-text:#1a7a35;
+  --orange-bg:#fef3e2;--orange-text:#b5620a;
+  --red-bg:#fde8e8;--red-text:#c0392b;
+  --toggle-track:#e8e8ed;
+  --toggle-knob:#fff;
+}
+
+/* ── DARK ── */
+[data-theme="dark"]{
+  --bg:#1c1c1e;
+  --card:#2c2c2e;
+  --card-emoji-bg:linear-gradient(135deg,#3a3a3c 60%,#2c2c2e 100%);
+  --modal-emoji-bg:linear-gradient(135deg,#3a3a3c 60%,#2c2c2e 100%);
+  --text:#ffffff;
+  --text2:rgba(255,255,255,.55);
+  --text3:rgba(255,255,255,.28);
+  --sep:rgba(255,255,255,0.08);
+  --sep2:rgba(255,255,255,0.15);
+  --pill-bg:#3a3a3c;
+  --pill-hover:#48484a;
+  --tag-bg:#3a3a3c;
+  --input-bg:#3a3a3c;
+  --input-border:rgba(255,255,255,0.15);
+  --modal-close-bg:#3a3a3c;
+  --shadow:0 2px 20px rgba(0,0,0,0.35);
+  --shadow-hover:0 8px 40px rgba(0,0,0,0.5);
+  --shadow-modal:0 24px 80px rgba(0,0,0,0.6);
+  --nav-bg:rgba(28,28,30,0.88);
+  --accent:#0a84ff;
+  --accent-hover:#409cff;
+  --accent-text:#fff;
+  --green-bg:rgba(48,209,88,.15);--green-text:#30d158;
+  --orange-bg:rgba(255,159,10,.15);--orange-text:#ff9f0a;
+  --red-bg:rgba(255,69,58,.15);--red-text:#ff453a;
+  --toggle-track:#48484a;
+  --toggle-knob:#fff;
+}
+
+html,body{
+  min-height:100%;background:var(--bg);color:var(--text);
+  font-family:var(--sf);-webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;transition:background .3s,color .3s;
+}
+
+/* ── NAV ── */
+header{
+  position:sticky;top:0;z-index:100;
+  padding-top:var(--safe-top);
+  background:var(--nav-bg);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--sep);
+  transition:background .3s;
+}
+.header-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 24px;
+}
+.header-title h1{font-size:20px;font-weight:700;letter-spacing:-.4px}
+.header-sub{font-size:12px;color:var(--text2);margin-top:2px}
+.header-right{display:flex;align-items:center;gap:12px}
+
+/* Random btn */
+.btn-random{
+  background:var(--accent);color:#fff;border:none;
+  padding:10px 20px;border-radius:980px;
+  font-size:15px;font-weight:600;font-family:var(--sf);
+  cursor:pointer;display:flex;align-items:center;gap:7px;
+  white-space:nowrap;transition:background .2s,transform .1s;
+}
+.btn-random:hover{background:var(--accent-hover)}
+.btn-random:active{transform:scale(.96)}
+
+/* Theme toggle */
+.theme-toggle{
+  position:relative;width:72px;height:34px;
+  border-radius:980px;cursor:pointer;border:none;padding:0;
+  background:none;flex-shrink:0;
+  -webkit-touch-callout:none;user-select:none;
+}
+.toggle-track{
+  position:absolute;inset:0;border-radius:980px;
+  background:var(--toggle-track);transition:background .3s;
+}
+.toggle-icon{
+  position:absolute;top:50%;transform:translateY(-50%);
+  font-size:14px;line-height:1;transition:opacity .2s;pointer-events:none;
+}
+.toggle-icon.sun{left:7px}
+.toggle-icon.moon{right:7px}
+[data-theme="light"] .toggle-icon.sun{opacity:0}
+[data-theme="light"] .toggle-icon.moon{opacity:1}
+[data-theme="dark"]  .toggle-icon.sun{opacity:1}
+[data-theme="dark"]  .toggle-icon.moon{opacity:0}
+.toggle-knob{
+  position:absolute;top:3px;width:28px;height:28px;border-radius:50%;
+  background:var(--toggle-knob);box-shadow:0 2px 8px rgba(0,0,0,.2);
+  transition:left .35s cubic-bezier(.34,1.2,.64,1);pointer-events:none;z-index:2;
+}
+[data-theme="light"] .toggle-knob{left:3px}
+[data-theme="dark"]  .toggle-knob{left:41px}
+[data-theme="light"] .toggle-track{background:#f97316}
+
+/* ── FILTERS ── */
+.filters-section{max-width:1100px;margin:24px auto 0;padding:0 24px}
+.filters-label{
+  font-size:12px;font-weight:600;color:var(--text2);
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;
+}
+.filters-row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  background:var(--pill-bg);color:var(--text);border:none;
+  border-radius:980px;padding:7px 16px;
+  font-size:14px;font-weight:500;font-family:var(--sf);
+  cursor:pointer;transition:background .15s,color .15s;
+}
+.pill:hover{background:var(--pill-hover)}
+.pill.active{background:var(--accent);color:#fff}
+/* Multi-select hint */
+.filters-hint{font-size:11px;color:var(--text3);margin-top:6px;font-style:italic}
+.filters-sep{width:1px;background:var(--sep2);margin:4px 4px}
+
+/* ── SEARCH ── */
+.search-section{max-width:1100px;margin:14px auto 0;padding:0 24px}
+.search-row{display:flex;align-items:center;gap:10px}
+.search-input{
+  flex:1;
+  background:var(--input-bg);
+  border:1.5px solid var(--input-border);
+  border-radius:12px;padding:9px 16px 9px 38px;
+  font-size:15px;font-family:var(--sf);color:var(--text);
+  outline:none;transition:border-color .2s,background .3s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7' stroke='%236e6e73' stroke-width='2'/%3E%3Cpath d='M20 20l-3.5-3.5' stroke='%236e6e73' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:12px center;
+}
+.search-input:focus{border-color:var(--accent)}
+.search-input::placeholder{color:var(--text3)}
+
+/* Sort button */
+.sort-btn{
+  flex-shrink:0;
+  background:var(--input-bg);border:1.5px solid var(--input-border);
+  border-radius:12px;padding:9px 14px;
+  font-size:14px;font-weight:500;font-family:var(--sf);
+  color:var(--text2);cursor:pointer;white-space:nowrap;
+  display:flex;align-items:center;gap:6px;
+  transition:border-color .2s,background .3s,color .2s;
+}
+.sort-btn:hover{border-color:var(--accent);color:var(--accent)}
+.sort-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(0,113,227,.06)}
+[data-theme="dark"] .sort-btn.active{background:rgba(10,132,255,.1)}
+
+/* Sort popover */
+.sort-pop{
+  position:fixed;z-index:300;
+  background:var(--card);border-radius:16px;
+  box-shadow:0 8px 40px rgba(0,0,0,.18);
+  overflow:hidden;min-width:200px;
+  transform:scale(.95);opacity:0;pointer-events:none;
+  transition:transform .15s cubic-bezier(.34,1.2,.64,1),opacity .15s;
+}
+.sort-pop.on{transform:scale(1);opacity:1;pointer-events:all}
+.sort-option{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 16px;font-size:15px;font-family:var(--sf);
+  color:var(--text);cursor:pointer;transition:background .1s;
+  border-bottom:.5px solid var(--sep);gap:12px;
+}
+.sort-option:last-child{border-bottom:none}
+.sort-option:active{background:var(--pill-bg)}
+.sort-option.selected{color:var(--accent);font-weight:600}
+.sort-option .sort-check{font-size:16px;opacity:0}
+.sort-option.selected .sort-check{opacity:1}
+
+/* ── COUNT ── */
+.count-label{
+  max-width:1100px;margin:8px auto 0;padding:0 24px;
+  font-size:13px;color:var(--text2);
+}
+
+/* ── GRID ── */
+.grid{
+  max-width:1100px;margin:20px auto 60px;padding:0 24px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:18px;
+}
+
+/* ── CARD ── */
+.card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+  cursor:pointer;transition:box-shadow .2s,transform .2s,background .3s;
+  display:flex;flex-direction:column;position:relative;
+}
+.card:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px)}
+.card.highlighted{
+  outline:3px solid var(--accent);outline-offset:2px;
+  animation:pulse .6s ease;
+}
+@keyframes pulse{0%{transform:scale(1)}30%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+/* ── ROULETTE OVERLAY ── */
+.roulette-overlay{
+  position:fixed;inset:0;z-index:150;
+  background:rgba(0,0,0,0);
+  pointer-events:none;
+  transition:background .25s,backdrop-filter .25s;
+  display:none;
+}
+.roulette-overlay.active{
+  display:flex;
+  align-items:center;justify-content:center;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  pointer-events:all;
+}
+.roulette-card{
+  position:relative;top:auto;left:auto;
+  transform:scale(.88);
+  opacity:0;
+  background:var(--card);
+  border-radius:26px;
+  box-shadow:0 32px 80px rgba(0,0,0,.35);
+  padding:0;overflow:hidden;
+  width:min(340px, 90vw);
+  transition:opacity .18s,transform .18s,background .3s;
+  pointer-events:none;
+}
+.roulette-overlay.active .roulette-card{
+  opacity:1;transform:scale(1);pointer-events:all;
+}
+.roulette-emoji-area{
+  font-size:72px;
+  background:var(--card-emoji-bg);
+  padding:36px 20px 20px;
+  text-align:center;
+  transition:opacity .08s;
+}
+.roulette-name{
+  font-size:22px;font-weight:700;letter-spacing:-.4px;
+  text-align:center;padding:0 20px;margin-top:4px;
+  transition:opacity .08s;
+}
+.roulette-type{
+  font-size:14px;color:var(--text2);
+  text-align:center;padding:4px 20px 20px;
+}
+.roulette-progress{
+  height:3px;background:var(--pill-bg);margin:0 20px 20px;border-radius:2px;overflow:hidden;
+}
+.roulette-progress-bar{
+  height:100%;background:var(--accent);border-radius:2px;
+  width:0%;transition:width .1s linear;
+}
+.roulette-label{
+  text-align:center;font-size:13px;color:var(--text2);
+  padding-bottom:20px;letter-spacing:.02em;
+}
+
+@keyframes finalPop{
+  0%{transform:scale(.85);opacity:0}
+  65%{transform:scale(1.04)}
+  100%{transform:scale(1);opacity:1}
+}
+.roulette-card.final{
+  animation:finalPop .4s cubic-bezier(.34,1.4,.64,1) forwards;
+}
+.roulette-final-actions{
+  display:flex;border-top:1px solid var(--sep);
+}
+.roulette-action{
+  flex:1;background:none;border:none;
+  padding:14px 8px;font-size:13px;font-weight:600;
+  font-family:var(--sf);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  transition:background .1s;color:var(--text);
+}
+.roulette-action:active{background:var(--pill-bg)}
+.roulette-action+.roulette-action{border-left:1px solid var(--sep)}
+.roulette-action .ra-icon{font-size:20px}
+.roulette-action .ra-lbl{font-size:10px;color:var(--text2)}
+.roulette-action.blue{color:var(--accent)}
+.roulette-action.red{color:var(--red-text)}
+
+.card-emoji{
+  font-size:52px;
+  background:var(--card-emoji-bg);
+  padding:28px 20px 16px;text-align:center;
+  user-select:none;
+}
+.card-body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-name{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.card-type{font-size:13px;color:var(--text2)}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{
+  background:var(--tag-bg);border-radius:6px;
+  padding:3px 9px;font-size:12px;font-weight:500;color:var(--text2);
+}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.price{font-size:14px;font-weight:700}
+.price .dim{color:var(--text3);font-weight:400}
+.badge{
+  font-size:12px;font-weight:600;padding:3px 10px;
+  border-radius:980px;display:flex;align-items:center;gap:4px;
+}
+.badge.green{background:var(--green-bg);color:var(--green-text)}
+.badge.orange{background:var(--orange-bg);color:var(--orange-text)}
+.badge.red{background:var(--red-bg);color:var(--red-text)}
+
+.location-badge{
+  position:absolute;top:12px;right:12px;
+  background:rgba(255,255,255,.85);border-radius:8px;
+  padding:3px 8px;font-size:11px;font-weight:600;color:#6e6e73;
+  backdrop-filter:blur(6px);
+}
+[data-theme="dark"] .location-badge{background:rgba(60,60,62,.85);color:rgba(255,255,255,.6)}
+
+.card-note{
+  font-size:12px;color:var(--accent);font-style:italic;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card-fav{
+  position:absolute;top:12px;left:12px;
+  font-size:16px;line-height:1;
+}
+
+/* ── EMPTY STATE ── */
+.empty{
+  grid-column:1/-1;text-align:center;
+  padding:60px 20px;color:var(--text2);
+}
+.empty .big{font-size:48px;margin-bottom:12px}
+.empty p{font-size:17px}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  z-index:200;display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal-overlay.visible{opacity:1;pointer-events:all}
+.modal{
+  background:var(--card);border-radius:24px;
+  max-width:420px;width:100%;overflow:hidden;
+  box-shadow:var(--shadow-modal);
+  transform:scale(.92);transition:transform .25s,background .3s;
+}
+.modal-overlay.visible .modal{transform:scale(1)}
+.modal-emoji{
+  font-size:72px;
+  background:var(--modal-emoji-bg);
+  padding:40px 20px 24px;text-align:center;
+}
+.modal-body{padding:20px 28px 28px}
+.modal-name{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.modal-type{font-size:15px;color:var(--text2);margin-top:4px}
+.modal-desc{font-size:15px;line-height:1.55;margin-top:14px;color:var(--text)}
+.modal-info{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.modal-info-row{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text)}
+.modal-info-row .icon{font-size:18px;width:26px;text-align:center}
+.modal-note-field{
+  margin-top:16px;
+}
+.modal-note-input{
+  width:100%;background:var(--input-bg);
+  border:1.5px solid var(--input-border);border-radius:12px;
+  padding:10px 14px;font-size:14px;font-family:var(--sf);color:var(--text);
+  outline:none;resize:none;transition:border-color .2s;
+}
+.modal-note-input:focus{border-color:var(--accent)}
+.modal-note-input::placeholder{color:var(--text3)}
+.modal-actions{display:flex;gap:8px;margin-top:16px}
+.modal-btn{
+  border:none;border-radius:14px;padding:13px;
+  font-size:15px;font-weight:600;font-family:var(--sf);cursor:pointer;
+  transition:background .15s;
+}
+.modal-close{flex:1;background:var(--modal-close-bg);color:var(--text)}
+.modal-close:hover{background:var(--pill-hover)}
+/* Boutons icônes — taille fixe */
+.modal-icon-btn{
+  flex:0 0 50px;width:50px;height:50px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;padding:0;
+}
+.modal-fav{background:var(--modal-close-bg);color:var(--text)}
+.modal-map{background:#e8f4ff;color:#0071e3}
+[data-theme="dark"] .modal-map{background:rgba(10,132,255,.15);color:#0a84ff}
+.modal-share{background:var(--green-bg);color:var(--green-text)}
+.modal-excl{background:var(--red-bg);color:var(--red-text)}
+.modal-edit{background:var(--modal-close-bg);color:var(--accent)}
+
+/* ── ADD PANEL ── */
+/* ── ADD POPOVER ── */
+.add-pop{
+  position:fixed;bottom:0;left:0;right:0;z-index:300;
+  background:var(--card);border-radius:22px 22px 0 0;
+  padding:16px 20px calc(var(--safe-bottom) + 20px);
+  box-shadow:0 -4px 40px rgba(0,0,0,.15);
+  transform:translateY(100%);
+  transition:transform .3s cubic-bezier(.34,1.2,.64,1),background .3s;
+  max-height:92vh;overflow-y:auto;
+}
+.add-pop.on{transform:translateY(0)}
+.add-pop .pop-handle{width:36px;height:4px;background:var(--sep2);border-radius:2px;margin:0 auto 16px}
+.add-pop .pop-title{font-size:17px;font-weight:700;letter-spacing:-.3px;margin-bottom:18px;
+  display:flex;align-items:center;justify-content:space-between}
+.add-pop .pop-title span{font-size:13px;font-weight:500;color:var(--text2);cursor:pointer}
+
+/* Emoji picker */
+.emoji-picker-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.emoji-opt{
+  font-size:28px;width:48px;height:48px;border-radius:12px;
+  background:var(--pill-bg);border:2px solid transparent;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .12s,border-color .12s;
+  -webkit-touch-callout:none;user-select:none;
+}
+.emoji-opt.selected{border-color:var(--accent);background:rgba(0,113,227,.08)}
+.emoji-custom-input{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--pill-bg);border:1.5px dashed var(--sep2);
+  font-size:22px;text-align:center;font-family:var(--sf);
+  color:var(--text);outline:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Form fields */
+.add-field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.add-label{font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.04em}
+.add-input{
+  background:var(--input-bg);border:1.5px solid var(--input-border);
+  border-radius:10px;padding:10px 14px;
+  font-size:15px;font-family:var(--sf);color:var(--text);outline:none;
+  transition:border-color .2s,background .3s;width:100%;
+}
+.add-input:focus{border-color:var(--accent)}
+.add-input::placeholder{color:var(--text3)}
+select.add-input{cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%236e6e73' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;}
+
+/* Price selector */
+.price-selector{display:flex;gap:8px}
+.price-opt{
+  flex:1;background:var(--pill-bg);border:1.5px solid transparent;
+  border-radius:10px;padding:9px 4px;text-align:center;
+  font-size:15px;font-weight:600;cursor:pointer;
+  transition:background .12s,border-color .12s;font-family:var(--sf);
+  color:var(--text);
+}
+.price-opt.selected{border-color:var(--accent);background:rgba(0,113,227,.08);color:var(--accent)}
+
+/* Wait selector */
+.wait-selector{display:flex;gap:8px}
+.wait-opt{
+  flex:1;background:var(--pill-bg);border:1.5px solid transparent;
+  border-radius:10px;padding:9px 4px;text-align:center;
+  font-size:13px;font-weight:600;cursor:pointer;
+  transition:background .12s,border-color .12s;font-family:var(--sf);
+  color:var(--text);
+}
+.wait-opt.sel-green{border-color:var(--green-text);background:var(--green-bg);color:var(--green-text)}
+.wait-opt.sel-orange{border-color:var(--orange-text);background:var(--orange-bg);color:var(--orange-text)}
+.wait-opt.sel-red{border-color:var(--red-text);background:var(--red-bg);color:var(--red-text)}
+
+.add-actions{display:flex;gap:8px;margin-top:4px}
+.add-submit{
+  flex:2;background:var(--accent);color:#fff;border:none;
+  border-radius:14px;padding:14px;font-size:16px;font-weight:600;
+  font-family:var(--sf);cursor:pointer;transition:background .15s;
+}
+.add-submit:hover{background:var(--accent-hover)}
+.add-cancel{
+  flex:1;background:var(--pill-bg);color:var(--text);border:none;
+  border-radius:14px;padding:14px;font-size:16px;font-weight:600;
+  font-family:var(--sf);cursor:pointer;transition:background .15s;
+}
+.add-cancel:hover{background:var(--pill-hover)}
+
+/* ── BOTTOM BAR ── */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  padding:8px 24px calc(var(--safe-bottom) + 8px);
+  background:var(--nav-bg);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--sep);
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .3s;
+}
+.bottom-left{display:flex;align-items:center;gap:10px}
+.btn-add{
+  background:none;border:1.5px solid var(--sep2);
+  border-radius:980px;padding:7px 16px;
+  font-size:14px;font-weight:500;font-family:var(--sf);
+  color:var(--accent);cursor:pointer;transition:background .15s;
+}
+.btn-add:hover{background:var(--pill-bg)}
+.btn-reset{
+  background:none;border:none;padding:7px 12px;
+  font-size:14px;font-family:var(--sf);
+  color:var(--text2);cursor:pointer;display:none;
+}
+.btn-reset.on{display:block}
+.version-link{
+  background:none;border:none;
+  font-size:11px;color:var(--text3);letter-spacing:.04em;
+  font-family:var(--sf);cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:var(--sep2);
+  padding:4px 0;transition:color .15s;
+}
+
+/* ── POPOVER CHANGELOG ── */
+.pop-overlay{
+  position:fixed;inset:0;z-index:299;
+  background:rgba(0,0,0,.4);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  display:none;
+}
+.pop-overlay.on{display:block}
+.pop{
+  position:fixed;bottom:0;left:0;right:0;z-index:300;
+  background:var(--card);border-radius:22px 22px 0 0;
+  padding:16px 24px calc(var(--safe-bottom) + 20px);
+  box-shadow:0 -4px 40px rgba(0,0,0,.15);
+  transform:translateY(100%);
+  transition:transform .3s cubic-bezier(.34,1.2,.64,1),background .3s;
+  max-height:80vh;overflow-y:auto;
+}
+.pop.on{transform:translateY(0)}
+.pop-handle{width:36px;height:4px;background:var(--sep2);border-radius:2px;margin:0 auto 16px}
+.pop-title{font-size:17px;font-weight:700;letter-spacing:-.3px;margin-bottom:16px}
+.cl-version{margin-bottom:20px}
+.cl-vtag{display:inline-flex;align-items:center;gap:8px;margin-bottom:8px}
+.cl-vnum{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.cl-vbadge{
+  background:var(--accent);color:#fff;
+  font-size:10px;font-weight:700;border-radius:980px;padding:2px 7px;
+}
+.cl-vdate{font-size:12px;color:var(--text2)}
+.cl-items{list-style:none;display:flex;flex-direction:column;gap:6px}
+.cl-items li{font-size:14px;color:var(--text2);padding-left:14px;position:relative;line-height:1.4}
+.cl-items li::before{content:'·';position:absolute;left:2px;color:var(--accent);font-weight:700}
+.pop-close{
+  width:100%;margin-top:16px;
+  background:var(--pill-bg);color:var(--text);border:none;
+  border-radius:14px;padding:13px;font-size:15px;font-weight:600;
+  font-family:var(--sf);cursor:pointer;transition:background .15s;
+}
+.pop-close:hover{background:var(--pill-hover)}
+
+/* ── HIDDEN BADGE ── */
+.hidden-notice{
+  grid-column:1/-1;
+  display:flex;align-items:center;gap:8px;
+  background:var(--orange-bg);border-radius:12px;
+  padding:10px 16px;font-size:13px;color:var(--orange-text);
+}
+
+@media(max-width:600px){
+  .header-title h1{font-size:16px}
+  .btn-random{padding:9px 14px;font-size:14px}
+  .filters-section,.search-section,.count-label{padding:0 16px}
+  .header-inner{padding:12px 16px}
+  .header-sub{display:none}
+
+  /* Grille 2 colonnes compactes sur mobile */
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+    padding:0 12px;
+    gap:10px;
+  }
+
+  /* Card compacte — emoji plus petit, moins de padding */
+  .card-emoji{
+    font-size:36px;
+    padding:16px 12px 10px;
+  }
+  .card-body{
+    padding:8px 12px 12px;
+    gap:4px;
+  }
+  .card-name{font-size:14px;font-weight:700;letter-spacing:-.2px}
+  .card-type{font-size:11px}
+  .card-tags{gap:4px;margin-top:2px}
+  .tag{font-size:10px;padding:2px 6px}
+  .card-footer{margin-top:6px}
+  .price{font-size:12px}
+  .badge{font-size:11px;padding:2px 7px}
+  .location-badge{font-size:10px;padding:2px 6px;top:8px;right:8px}
+  .card-note{font-size:10px}
+  .card-fav{font-size:13px;top:8px;left:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- Roulette overlay -->
+<div class="roulette-overlay" id="roulette-overlay" onclick="closeRoulette()">
+  <div class="roulette-card" id="roulette-card" onclick="event.stopPropagation()">
+    <div class="roulette-emoji-area" id="r-emoji">🍽️</div>
+    <div class="roulette-name" id="r-name">…</div>
+    <div class="roulette-type" id="r-type"></div>
+    <div class="roulette-progress"><div class="roulette-progress-bar" id="r-bar"></div></div>
+    <div class="roulette-label" id="r-label">Recherche en cours…</div>
+  </div>
+</div>
+
+<!-- Add popover -->
+<div class="pop-overlay" id="add-overlay" onclick="closeAdd()"></div>
+<div class="add-pop" id="add-pop">
+  <div class="pop-handle"></div>
+  <div class="pop-title">
+    Ajouter un restaurant
+    <span onclick="closeAdd()">Annuler</span>
+  </div>
+
+  <div class="add-label" style="margin-bottom:8px">Icône</div>
+  <div class="emoji-picker-row" id="emoji-picker"></div>
+  <input class="add-input" id="add-emoji-custom" placeholder="Ou tape ton propre emoji…" maxlength="2" style="margin-bottom:16px;font-size:20px;text-align:center;width:100%">
+
+  <div class="add-field">
+    <div class="add-label">Nom *</div>
+    <input class="add-input" id="add-name" placeholder="Ex : Sola Ramen">
+  </div>
+  <div class="add-field">
+    <div class="add-label">Catégorie</div>
+    <select class="add-input" id="add-type"></select>
+  </div>
+  <div class="add-field">
+    <div class="add-label">Tags <span style="font-weight:400;text-transform:none;letter-spacing:0">(séparés par des virgules)</span></div>
+    <input class="add-input" id="add-tags" placeholder="Ex : Rapide, Bio, Assis">
+  </div>
+  <div class="add-field">
+    <div class="add-label">Emplacement</div>
+    <input class="add-input" id="add-loc" placeholder="Ex : Niveau -1">
+  </div>
+  <div class="add-field">
+    <div class="add-label">Horaires</div>
+    <input class="add-input" id="add-hours" placeholder="Ex : 11h30 – 22h00">
+  </div>
+  <div class="add-field">
+    <div class="add-label">Description</div>
+    <textarea class="add-input" id="add-desc" placeholder="Quelques mots sur ce restaurant…" rows="2" style="resize:none"></textarea>
+  </div>
+  <div class="add-field">
+    <div class="add-label">Budget</div>
+    <div class="price-selector" id="price-selector">
+      <button class="price-opt selected" data-price="1" onclick="selectPrice(1)">€</button>
+      <button class="price-opt" data-price="2" onclick="selectPrice(2)">€€</button>
+      <button class="price-opt" data-price="3" onclick="selectPrice(3)">€€€</button>
+    </div>
+  </div>
+  <div class="add-field">
+    <div class="add-label">Temps d'attente</div>
+    <div class="wait-selector" id="wait-selector">
+      <button class="wait-opt sel-green" data-wait="green" onclick="selectWait('green')">⚡ Rapide</button>
+      <button class="wait-opt" data-wait="orange" onclick="selectWait('orange')">⏳ Moyen</button>
+      <button class="wait-opt" data-wait="red" onclick="selectWait('red')">🐢 Lent</button>
+    </div>
+  </div>
+  <div class="add-field">
+    <div class="add-label">Note perso</div>
+    <input class="add-input" id="add-note" placeholder="Ex : Top le mardi, éviter le lundi midi">
+  </div>
+  <div class="add-actions">
+    <button class="add-cancel" onclick="closeAdd()">Annuler</button>
+    <button class="add-submit" onclick="doAdd()">Ajouter</button>
+  </div>
+</div>
+
+<!-- Changelog popover -->
+<div class="pop-overlay" id="pop-overlay" onclick="closePop()"></div>
+<div class="pop" id="cl-pop">
+  <div class="pop-handle"></div>
+  <div class="pop-title">Changelog</div>
+  <div id="cl-body"></div>
+  <button class="pop-close" onclick="closePop()">Fermer</button>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1 class="header-title">🎲 Roulemidi</h1>
+      <div class="header-sub">On mange où aux Quatre Temps ?</div>
+    </div>
+    <div class="header-right">
+      <button class="btn-random" onclick="pickRandom()">🎲 Décide pour moi !</button>
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">
+        <div class="toggle-track"></div>
+        <div class="toggle-icon sun">☀️</div>
+        <div class="toggle-icon moon">🌙</div>
+        <div class="toggle-knob"></div>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Install banner -->
+<div id="install-banner" style="display:none;max-width:1100px;margin:12px auto 0;padding:0 24px">
+  <div style="
+    background:var(--card);border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:14px 16px;
+    display:flex;align-items:center;gap:12px;
+    transition:background .3s;
+  ">
+    <div style="font-size:28px;flex-shrink:0">🎲</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:14px;font-weight:600;letter-spacing:-.2px;color:var(--text)">Installer Roulemidi</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:2px;line-height:1.4">
+        Tape <strong style="color:var(--text)">📤</strong> puis <strong style="color:var(--text)">"Sur l'écran d'accueil"</strong>
+      </div>
+    </div>
+    <button onclick="closeBanner()" style="
+      background:var(--pill-bg);border:none;border-radius:8px;
+      width:28px;height:28px;font-size:14px;cursor:pointer;
+      color:var(--text2);flex-shrink:0;font-family:var(--sf);
+      display:flex;align-items:center;justify-content:center;
+    ">✕</button>
+  </div>
+</div>
+
+<!-- Filters -->
+<div class="filters-section">
+  <div class="filters-label">Cuisine</div>
+  <div class="filters-row" id="cat-filters"></div>
+  <div class="filters-hint">Sélectionne plusieurs catégories</div>
+</div>
+<div class="filters-section" style="margin-top:12px">
+  <div class="filters-label">Budget</div>
+  <div class="filters-row" id="price-filters"></div>
+</div>
+
+<!-- Sort popover -->
+<div class="sort-pop" id="sort-pop">
+  <div class="sort-option" data-sort="favs" onclick="setSort('favs')">
+    <span>⭐ Favoris d'abord</span><span class="sort-check">✓</span>
+  </div>
+  <div class="sort-option selected" data-sort="abc" onclick="setSort('abc')">
+    <span>🔤 A → Z</span><span class="sort-check">✓</span>
+  </div>
+  <div class="sort-option" data-sort="price" onclick="setSort('price')">
+    <span>💰 Par prix</span><span class="sort-check">✓</span>
+  </div>
+  <div class="sort-option" data-sort="speed" onclick="setSort('speed')">
+    <span>⚡ Par rapidité</span><span class="sort-check">✓</span>
+  </div>
+</div>
+
+<!-- Search -->
+<div class="search-section">
+  <div class="search-row">
+    <input class="search-input" type="text" id="search-input" placeholder="Rechercher un restaurant…" oninput="render()">
+    <button class="sort-btn" id="sort-btn" onclick="toggleSort(event)">
+      <span id="sort-icon">🔤</span><span id="sort-label">Trier</span>
+    </button>
+  </div>
+</div>
+
+<!-- Count -->
+<div class="count-label" id="count-label"></div>
+
+<!-- Add panel -->
+<!-- Grid -->
+<div class="grid" id="grid"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-emoji" id="modal-emoji"></div>
+    <div class="modal-body">
+      <div class="modal-name" id="modal-name"></div>
+      <div class="modal-type" id="modal-type"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+      <div class="modal-info" id="modal-info"></div>
+      <div class="modal-note-field">
+        <textarea class="modal-note-input" id="modal-note-input" placeholder="Ajouter une note perso…" rows="2" oninput="saveModalNote()"></textarea>
+      </div>
+      <!-- Rangée 1 : icônes -->
+      <div class="modal-actions" style="justify-content:center">
+        <button class="modal-btn modal-icon-btn modal-fav" id="modal-fav-btn" onclick="toggleModalFav()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+        <button class="modal-btn modal-icon-btn modal-map" onclick="openMap()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </button>
+        <button class="modal-btn modal-icon-btn modal-share" onclick="shareModal()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        </button>
+        <button class="modal-btn modal-icon-btn modal-excl" onclick="exclModal()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+        </button>
+        <button class="modal-btn modal-icon-btn modal-edit" id="modal-edit-btn" onclick="editModal()" style="display:none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+      </div>
+      <!-- Rangée 2 : fermer -->
+      <div class="modal-actions" style="margin-top:8px">
+        <button class="modal-btn modal-close" onclick="closeModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom bar -->
+<div class="bottom-bar">
+  <div class="bottom-left">
+    <button class="btn-add" onclick="toggleAdd()">+ Ajouter</button>
+    <button class="btn-reset on" id="btn-reset" onclick="resetAll()">↺ Réinitialiser</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="font-size:11px;color:var(--text3)">Fait avec ❤️ par <strong style="color:var(--text2)">Clément L.</strong></span>
+    <button class="version-link" onclick="openChangelog()">v2.0</button>
+  </div>
+</div>
+
+<script>
+// ── CHANGELOG ─────────────────────────────────────────────────────────────
+const CHANGELOG=[
+  {v:'v2.0',date:'Avril 2026',latest:true,items:[
+    'Refonte visuelle basée sur les canons Apple — cards, grille, modal',
+    'Mode sombre et clair avec toggle soleil/lune',
+    'Animation roulette avec slot machine au clic sur "Décide pour moi"',
+    'Son de roulette (tick qui ralentit) et fanfare de victoire',
+    'Grille de cards avec emoji, tags, badge temps d\'attente, prix',
+    'Modal détail avec note perso et bouton masquer',
+    'Favoris sauvegardés (⭐)',
+    'Recherche par nom, type ou tag',
+    'Filtres cuisine et budget',
+  ]},
+  {v:'v1.1',date:'Avril 2026',items:[
+    'Ajout d\'un bouton pour switcher entre mode clair et mode sombre',
+  ]},
+  {v:'v1.0',date:'Avril 2026',items:[
+    'Lancement de l\'application',
+    'Roulette avec 50+ restaurants des Quatre Temps — Roulemidi',
+    'Filtres par catégorie de cuisine',
+    'Favoris, notes, historique, son',
+    'PWA — fonctionne hors ligne',
+  ]},
+];
+
+// ── DATA ──────────────────────────────────────────────────────────────────
+const BASE=[
+  {n:"McDonald's",e:"🍟",t:"Fast-food",tags:["Burgers","Rapide"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Kiwi",desc:"Le classique. Nuggets, BigMac, café. Parfait quand t'as 20 min et pas envie de réfléchir.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"7h00 – 23h00"},
+  {n:"KFC",e:"🍗",t:"Fast-food",tags:["Poulet","Rapide"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Kiwi",desc:"Crispy, tenders, wraps. Pour les fans de poulet frit.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"10h00 – 22h30"},
+  {n:"Burger King",e:"🍔",t:"Fast-food",tags:["Burgers","Rapide"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Kiwi",desc:"Le Whopper vs le BigMac — tu sais ce que tu préfères.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"9h00 – 23h00"},
+  {n:"Quick",e:"🍔",t:"Fast-food",tags:["Burgers","Rapide"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Kiwi",desc:"Burgers français. Le Giant est une institution.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"9h00 – 22h30"},
+  {n:"Popeyes",e:"🍗",t:"Fast-food",tags:["Poulet","Épicé"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 3 · Zone Mandarine",desc:"Poulet frit à la louisianaise. Les biscuits sont addictifs.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"10h00 – 22h00"},
+  {n:"Chick'End Café",e:"🐔",t:"Fast-food",tags:["Poulet","Café"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 1 · Zone Mandarine",desc:"Concept chicken & café. Rapide et sympa.",addr:"Les Quatre Temps, niv. 1, Zone Mandarine",hours:"9h00 – 21h00"},
+  {n:"Los Pollos",e:"🍗",t:"Fast-food",tags:["Poulet","Mexicain"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 3 · Zone Mandarine",desc:"Poulet rôti et accompagnements. Copieux et goûteux.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"10h30 – 22h00"},
+  {n:"Five Guys",e:"🍔",t:"Burgers",tags:["Premium","Artisanal"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 1 · Zone Mandarine",desc:"Burgers américains premium. Frites fraîches coupées à la commande. Le milk-shake vaut le détour.",addr:"Les Quatre Temps, niv. 1, Zone Mandarine",hours:"11h00 – 22h30"},
+  {n:"Big Fernand",e:"🍔",t:"Burgers",tags:["Premium","Artisanal"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 2 · Zone Kiwi",desc:"Burgers façon boucherie, viande de qualité, buns maison.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"11h30 – 22h30"},
+  {n:"HD Diner",e:"🎸",t:"Burgers",tags:["Américain","Milkshake"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 3 · Zone Mandarine",desc:"Diner rétro années 50. Burgers, hot-dogs, milkshakes.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"11h00 – 23h00"},
+  {n:"Black & White",e:"🍔",t:"Burgers",tags:["Artisanal","Premium"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 3 · Zone Cassis",desc:"Burgers gourmands avec une belle sélection de sauces.",addr:"Les Quatre Temps, niv. 3, Zone Cassis",hours:"11h00 – 22h00"},
+  {n:"Hanoi Cà Phê",e:"🍜",t:"Vietnamien",tags:["Phở","Bo Bun","Frais"],price:2,wait:"green",waitLabel:"Rapide",loc:"Niv. 3 · Zone Mandarine",desc:"Phở, bo bun, bubble tea. Cuisine vietnamienne authentique et fraîche.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"11h00 – 21h30"},
+  {n:"Bo Bun House",e:"🍜",t:"Vietnamien",tags:["Bo Bun","Authentique"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. -2 · CNIT",desc:"Le meilleur bo bun du centre. Frais, généreux, rapide.",addr:"CNIT, niv. -2, 2 Pl. de la Défense",hours:"11h00 – 21h00"},
+  {n:"TukTuk",e:"🛺",t:"Asiatique",tags:["Thaï","Wok","Épicé"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Kiwi",desc:"Street food asiatique. Pad thaï, woks, soupes. Saveurs généreuses.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"11h00 – 21h30"},
+  {n:"Veng Hour",e:"🍱",t:"Asiatique",tags:["Cambodgien","Exotique"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Kiwi",desc:"Cuisine cambodgienne. Saveurs originales et authentiques.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"11h00 – 21h00"},
+  {n:"Mabento",e:"🥡",t:"Asiatique",tags:["Bento","Japonais","À emporter"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Cassis",desc:"Bentos japonais à emporter. Pratique, sain, varié.",addr:"Les Quatre Temps, niv. 2, Zone Cassis",hours:"11h00 – 21h00"},
+  {n:"Chikin Bang",e:"🍗",t:"Coréen",tags:["Korean","Fried Chicken"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 3 · Au Dôme",desc:"Korean fried chicken. La tendance coréenne dans tout sa splendeur.",addr:"Les Quatre Temps, niv. 3, Au Dôme",hours:"11h30 – 22h00"},
+  {n:"Hanada",e:"🍱",t:"Japonais",tags:["Sushis","Bento","Qualité"],price:2,wait:"green",waitLabel:"Rapide",loc:"Niv. 0 · CNIT",desc:"Japonais de qualité. Sushis, bentos et plats chauds.",addr:"CNIT, niv. 0, 2 Pl. de la Défense",hours:"10h00 – 21h30"},
+  {n:"Sola Ramen",e:"🍜",t:"Japonais",tags:["Ramen","Authentique"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 3 · Zone Mandarine",desc:"Ramens authentiques. Bouillon mijoté, nouilles fraîches. Une vraie pause.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"11h30 – 22h00"},
+  {n:"Sushi Shop",e:"🍣",t:"Japonais",tags:["Sushis","Plateau","À emporter"],price:2,wait:"green",waitLabel:"Rapide",loc:"Niv. 1 · Zone Framboise",desc:"Plateaux sushis et makis. Qualité correcte, pratique pour emporter.",addr:"Les Quatre Temps, niv. 1, Zone Framboise",hours:"10h00 – 21h30"},
+  {n:"Pokawa",e:"🥣",t:"Poké",tags:["Sain","Personnalisable","Frais"],price:2,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Kiwi",desc:"Poké bowls à composer soi-même. Frais, sain, rassasiant.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"11h00 – 21h00"},
+  {n:"Poke House",e:"🥣",t:"Poké",tags:["Sain","Bowl","Frais"],price:2,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Cassis",desc:"Bowls frais et colorés. Belle sélection de bases et toppings.",addr:"Les Quatre Temps, niv. 2, Zone Cassis",hours:"11h00 – 21h00"},
+  {n:"Hippopotamus",e:"🥩",t:"Steakhouse",tags:["Viande","Grill","Assis"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 3 · Zone Mandarine",desc:"Steaks grillés, frites maison, sauces. Classique pour un déjeuner assis et copieux.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"11h30 – 22h30"},
+  {n:"La Brigade",e:"🥩",t:"Steakhouse",tags:["Viande","Premium","Assis"],price:3,wait:"orange",waitLabel:"Moyen",loc:"Niv. 3 · Zone Framboise",desc:"Steakhouse premium. Belle sélection de viandes françaises.",addr:"Les Quatre Temps, niv. 3, Zone Framboise",hours:"12h00 – 22h30"},
+  {n:"Doppio Malto",e:"🍺",t:"Italien",tags:["Bière","Pizza","Convivial"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 3 · Zone Mandarine",desc:"Brasserie italienne. Pizzas, pasta, bières artisanales. Ambiance festive.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"11h30 – 23h00"},
+  {n:"Vapiano",e:"🍝",t:"Italien",tags:["Pasta","Pizza","Frais"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 3 · Zone Mandarine",desc:"Pasta et pizzas préparées à la commande. Cuisine italienne accessible.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"11h30 – 22h30"},
+  {n:"La Piadineria",e:"🫓",t:"Italien",tags:["Piadina","Rapide","Léger"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Kiwi",desc:"Wraps italiens (piadinas). Léger, savoureux, rapide.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"11h00 – 21h00"},
+  {n:"Pepperico",e:"🍕",t:"Italien",tags:["Pizza","Artisanale"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 2 · Zone Cassis",desc:"Pizzas artisanales à la napolitaine. Vraie pâte fermentée.",addr:"Les Quatre Temps, niv. 2, Zone Cassis",hours:"11h30 – 22h00"},
+  {n:"Fratellini Caffe",e:"☕",t:"Italien",tags:["Café","Panini","Léger"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 3 · Zone Mandarine",desc:"Café italien, paninis, dolci. Pour une pause légère.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"8h00 – 21h00"},
+  {n:"Monsieur Albert",e:"🍽️",t:"Brasserie",tags:["Français","Assis","Qualité"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 3 · Zone Mandarine",desc:"Brasserie française moderne. Plats du jour soignés, cadre agréable.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"12h00 – 22h30"},
+  {n:"La Cantine Libanaise",e:"🧆",t:"Libanais",tags:["Mezze","Houmous","Frais"],price:2,wait:"green",waitLabel:"Rapide",loc:"Niv. 1 · Zone Mandarine",desc:"Cuisine libanaise fraîche. Mezze, houmous, falafel. Sain et goûteux.",addr:"Les Quatre Temps, niv. 1, Zone Mandarine",hours:"11h00 – 21h30"},
+  {n:"Noura",e:"🧆",t:"Libanais",tags:["Shawarma","Mezze","Assis"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 0 · CNIT",desc:"Cuisine libanaise avec mezze, houmous, shawarma. Saveurs authentiques.",addr:"CNIT, niv. 0, 2 Pl. de la Défense",hours:"11h30 – 22h00"},
+  {n:"Le Paradis du Fruit",e:"🥗",t:"Healthy",tags:["Salades","Jus","Végétarien"],price:2,wait:"green",waitLabel:"Rapide",loc:"Niv. 3 · Zone Mandarine",desc:"Salades fraîches, jus pressés, plats sains. Le choix équilibré.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"11h00 – 21h30"},
+  {n:"Mangos",e:"🥭",t:"Healthy",tags:["Tropical","Jus","Léger"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Kiwi",desc:"Smoothies, jus tropicaux, snacks légers. Pause vitaminée.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"9h00 – 21h00"},
+  {n:"Oh My Chou",e:"🥦",t:"Healthy",tags:["Bio","Végétarien","Frais"],price:2,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Cassis",desc:"Cuisine végétarienne et bio. Bowls, soupes, plats chauds.",addr:"Les Quatre Temps, niv. 2, Zone Cassis",hours:"11h00 – 21h00"},
+  {n:"Muses",e:"🥗",t:"Healthy",tags:["Salade","Bowl","Personnalisable"],price:2,wait:"green",waitLabel:"Rapide",loc:"Niv. 3 · Zone Cassis",desc:"Salades et bowls à composer. Frais, coloré, nutritif.",addr:"Les Quatre Temps, niv. 3, Zone Cassis",hours:"11h00 – 21h00"},
+  {n:"Olivium",e:"🫒",t:"Méditerranéen",tags:["Grec","Frais","Sain"],price:2,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Cassis",desc:"Cuisine méditerranéenne. Gyros, salades grecques, mezze.",addr:"Les Quatre Temps, niv. 2, Zone Cassis",hours:"11h00 – 21h30"},
+  {n:"Yaya",e:"🌍",t:"Traiteur",tags:["Maison","Varié","Chaud"],price:2,wait:"orange",waitLabel:"Moyen",loc:"Niv. 3 · Zone Mandarine",desc:"Traiteur du jour. Plats faits maison, carte qui change chaque semaine.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"11h30 – 15h00"},
+  {n:"Factory & Co",e:"🥙",t:"Sandwiches",tags:["Bagel","Wraps","Rapide"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Kiwi",desc:"Bagels, wraps, sandwiches artisanaux. Bonnes saveurs, rapide.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"8h00 – 21h00"},
+  {n:"Pomme de Pain",e:"🥖",t:"Sandwiches",tags:["Boulangerie","Rapide"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Kiwi",desc:"Sandwiches baguette, salades, soupes. La formule déj efficace.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"7h30 – 20h30"},
+  {n:"Paul",e:"🥐",t:"Boulangerie",tags:["Sandwich","Soupe","Café"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 1 · Zone Mandarine",desc:"Baguettes, sandwichs au comptoir, quiches, tartes. Formule déjeuner correcte.",addr:"Les Quatre Temps, niv. 1, Zone Mandarine",hours:"7h30 – 20h00"},
+  {n:"Maison Pradier",e:"🥐",t:"Boulangerie",tags:["Artisanal","Pâtisserie"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 1 · Zone Framboise",desc:"Boulangerie artisanale. Bons sandwichs, viennoiseries et pâtisseries.",addr:"Les Quatre Temps, niv. 1, Zone Framboise",hours:"7h30 – 20h30"},
+  {n:"La Croissanterie",e:"🥐",t:"Boulangerie",tags:["Rapide","Formule"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 2 · Zone Kiwi",desc:"Formules déjeuner rapides. Sandwiches chauds, salades, boissons.",addr:"Les Quatre Temps, niv. 2, Zone Kiwi",hours:"7h00 – 20h30"},
+  {n:"Atelier Artisan Crêpier",e:"🥞",t:"Crêperie",tags:["Crêpes","Galettes","Breton"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 3 · Zone Mandarine",desc:"Crêpes et galettes bretonnes. Beurre salé, garnitures généreuses.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"10h00 – 21h00"},
+  {n:"Crêperie Elo",e:"🥞",t:"Crêperie",tags:["Crêpes","Maison"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. -2 · CNIT",desc:"Crêpes sucrées et salées maison. Simple et bon.",addr:"CNIT, niv. -2, 2 Pl. de la Défense",hours:"10h00 – 20h30"},
+  {n:"Starbucks",e:"☕",t:"Café",tags:["Café","Sandwich","Léger"],price:1,wait:"green",waitLabel:"Rapide",loc:"Niv. 3 · Zone Mandarine",desc:"Paninis, wraps, salades + ton Frappuccino. Pour ceux qui mangent léger.",addr:"Les Quatre Temps, niv. 3, Zone Mandarine",hours:"7h00 – 21h00"},
+  {n:"Hubsy",e:"💻",t:"Café",tags:["Coworking","Café","Calme"],price:1,wait:"green",waitLabel:"Calme",loc:"Niv. 1 · Zone Framboise",desc:"Café-coworking. Idéal pour manger tranquille avec son laptop.",addr:"Les Quatre Temps, niv. 1, Zone Framboise",hours:"8h00 – 22h00"},
+  // ── PASSAGE DE L'ARCHE ──
+  {n:"Jour",e:"🥗",t:"Healthy",tags:["Salades","Bio","Maison"],price:2,wait:"green",waitLabel:"Rapide",loc:"Passage de l'Arche",desc:"Salades fraîches et plats maison préparés chaque matin. Ambiance lumineuse, parfait pour un déj healthy et rapide.",addr:"2 Passage de l'Arche, 92800 Puteaux",hours:"8h00 – 15h30"},
+  {n:"EXKi",e:"🌿",t:"Healthy",tags:["Bio","Végétarien","Soupe"],price:2,wait:"green",waitLabel:"Rapide",loc:"Passage de l'Arche",desc:"Cuisine naturelle, bio, locale. Soupes, salades, plats chauds. Terrasse agréable côté Grande Arche.",addr:"41 Passage de l'Arche, 92800 Puteaux",hours:"8h00 – 17h00"},
+  {n:"Noura Street Food",e:"🧆",t:"Libanais",tags:["Street Food","Shawarma","Rapide"],price:1,wait:"green",waitLabel:"Rapide",loc:"Passage de l'Arche",desc:"Version street food du Noura. Shawarma, wraps libanais, mezze à emporter. Rapide et goûteux.",addr:"3 Passage de l'Arche, 92800 Puteaux",hours:"11h00 – 16h30"},
+  {n:"Cosy",e:"🥪",t:"Sandwiches",tags:["Maison","Frais","Petits-déjeuners"],price:1,wait:"green",waitLabel:"Rapide",loc:"Passage de l'Arche",desc:"Petits-déjeuners et plats faits maison chaque matin. Sandwiches, salades, plats chauds. Convivial.",addr:"22 Passage de l'Arche, 92800 Puteaux",hours:"7h30 – 15h30"},
+  {n:"Mister Garden",e:"🥬",t:"Healthy",tags:["Salades","Personnalisable","Végan"],price:1,wait:"green",waitLabel:"Rapide",loc:"Passage de l'Arche",desc:"Bar à salades 100% personnalisable. 10 bases, 60+ ingrédients frais, 10 sauces. Options végé et vegan.",addr:"32 Passage de l'Arche, 92800 Puteaux",hours:"11h00 – 15h00"},
+  {n:"Pret A Manger",e:"☕",t:"Sandwiches",tags:["Café","Sandwich","Rapide"],price:1,wait:"green",waitLabel:"Rapide",loc:"Gare RER La Défense",desc:"Sandwiches froids, wraps, soupes, cafés. Idéal pour attraper un truc vite fait avant ou après le RER.",addr:"Gare RER La Défense, Niv. 3, Avenue Perronet, Nanterre",hours:"6h30 – 20h00"},
+];
+
+const CATS=["Tous","Fast-food","Burgers","Japonais","Asiatique","Vietnamien","Coréen","Poké","Steakhouse","Brasserie","Libanais","Healthy","Italien","Crêperie","Boulangerie","Méditerranéen","Sandwiches","Café","Traiteur"];
+const PRICES=["Tous","€","€€","€€€"];
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+function load(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch{return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+
+let customRests=load('4t_custom',[]);
+let hiddenNames=new Set(load('4t_hidden',[]));
+let favNames=new Set(load('4t_favs',[]));
+let notes=load('4t_notes',{});
+let theme=load('4t_theme','light');
+
+let activeCats=new Set(),activePrice='Tous',addOpen=false;
+let activeSort='abc'; // favs | abc | price | speed
+
+const SORT_META={
+  favs:{icon:'⭐',label:'Favoris'},
+  abc: {icon:'🔤',label:'A → Z'},
+  price:{icon:'💰',label:'Prix'},
+  speed:{icon:'⚡',label:'Rapidité'},
+};
+let currentModal=null;
+
+function persist(){
+  save('4t_custom',customRests);save('4t_hidden',[...hiddenNames]);
+  save('4t_favs',[...favNames]);save('4t_notes',notes);
+  save('4t_theme',theme);
+}
+
+// ── THEME ─────────────────────────────────────────────────────────────────
+function setTheme(t){
+  theme=t;
+  document.documentElement.setAttribute('data-theme',t);
+  persist();
+}
+function toggleTheme(){setTheme(theme==='light'?'dark':'light');}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────
+function allRests(){return[...BASE,...customRests.map(r=>({...r,custom:true,tags:r.tags||[],price:r.price||1,wait:'green',waitLabel:'Rapide',loc:r.loc||'Ajouté',desc:r.desc||'',addr:'',hours:''}))].filter(r=>!hiddenNames.has(r.n));}
+
+function priceStr(n){
+  return`<span>${'€'.repeat(n)}</span><span class="dim">${'€'.repeat(3-n)}</span>`;
+}
+
+// ── FILTERS ───────────────────────────────────────────────────────────────
+function initFilters(){
+  const cf=document.getElementById('cat-filters');
+  CATS.forEach(c=>{
+    const b=document.createElement('button');
+    b.className='pill'+(c==='Tous'?' active':'');
+    b.textContent=c;
+    b.onclick=()=>{
+      if(c==='Tous'){
+        activeCats.clear();
+        document.querySelectorAll('#cat-filters .pill').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+      } else {
+        // Deselect "Tous"
+        document.querySelector('#cat-filters .pill').classList.remove('active');
+        if(activeCats.has(c)){
+          activeCats.delete(c);
+          b.classList.remove('active');
+          // If nothing selected, reactivate "Tous"
+          if(activeCats.size===0)document.querySelector('#cat-filters .pill').classList.add('active');
+        } else {
+          activeCats.add(c);
+          b.classList.add('active');
+        }
+      }
+      render();
+    };
+    cf.appendChild(b);
+  });
+  const pf=document.getElementById('price-filters');
+  PRICES.forEach(p=>{
+    const b=document.createElement('button');
+    b.className='pill'+(p==='Tous'?' active':'');
+    b.textContent=p;
+    b.onclick=()=>{activePrice=p;updatePills('price-filters',p);render();};
+    pf.appendChild(b);
+  });
+}
+function updatePills(id,val){
+  document.querySelectorAll(`#${id} .pill`).forEach(b=>b.classList.toggle('active',b.textContent===val));
+}
+
+function getFiltered(){
+  const q=document.getElementById('search-input').value.toLowerCase().trim();
+  return allRests().filter(r=>{
+    if(activeCats.size>0&&!activeCats.has(r.t))return false;
+    if(activePrice!=='Tous'&&r.price!==PRICES.indexOf(activePrice))return false;
+    if(q&&!r.n.toLowerCase().includes(q)&&!r.t.toLowerCase().includes(q)&&!(r.tags||[]).some(t=>t.toLowerCase().includes(q)))return false;
+    return true;
+  });
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────
+// ── SORT ──────────────────────────────────────────────────────────────────
+function toggleSort(e){
+  e.stopPropagation();
+  const pop=document.getElementById('sort-pop');
+  const btn=document.getElementById('sort-btn');
+  if(pop.classList.contains('on')){closeSortPop();return;}
+  // Position popover below button
+  const rect=btn.getBoundingClientRect();
+  pop.style.top=(rect.bottom+6)+'px';
+  pop.style.right=(window.innerWidth-rect.right)+'px';
+  pop.classList.add('on');
+  btn.classList.add('active');
+  setTimeout(()=>document.addEventListener('click',closeSortPop,{once:true}),10);
+}
+function closeSortPop(){
+  document.getElementById('sort-pop').classList.remove('on');
+  document.getElementById('sort-btn').classList.remove('active');
+}
+function setSort(s){
+  activeSort=s;
+  // Update popover UI
+  document.querySelectorAll('.sort-option').forEach(el=>{
+    el.classList.toggle('selected',el.dataset.sort===s);
+  });
+  // Update button label
+  const meta=SORT_META[s];
+  document.getElementById('sort-icon').textContent=meta.icon;
+  document.getElementById('sort-label').textContent=meta.label;
+  document.getElementById('sort-btn').classList.add('active');
+  closeSortPop();
+  render();
+}
+
+function sortedResults(arr){
+  const waitOrder={green:0,orange:1,red:2};
+  switch(activeSort){
+    case 'favs':
+      return [...arr].sort((a,b)=>{
+        const fa=favNames.has(a.n),fb=favNames.has(b.n);
+        if(fa&&!fb)return -1;if(!fa&&fb)return 1;
+        return a.n.localeCompare(b.n,'fr');
+      });
+    case 'price':
+      return [...arr].sort((a,b)=>a.price-b.price||a.n.localeCompare(b.n,'fr'));
+    case 'speed':
+      return [...arr].sort((a,b)=>(waitOrder[a.wait]??1)-(waitOrder[b.wait]??1)||a.n.localeCompare(b.n,'fr'));
+    default: // abc
+      return [...arr].sort((a,b)=>a.n.localeCompare(b.n,'fr'));
+  }
+}
+
+function render(){
+  const sorted=sortedResults(getFiltered());
+  const grid=document.getElementById('grid');
+  document.getElementById('count-label').textContent=`${sorted.length} restaurant${sorted.length>1?'s':''} trouvé${sorted.length>1?'s':''}`;
+
+  // Reset btn
+  const rb=document.getElementById('btn-reset');
+  hiddenNames.size>0||customRests.length>0?rb.classList.add('on'):rb.classList.remove('on');
+
+  if(!sorted.length){
+    grid.innerHTML=`<div class="empty"><div class="big">🍽️</div><p>Aucun restaurant ne correspond.</p></div>`;
+    return;
+  }
+  grid.innerHTML='';
+
+  // Hidden notice
+  if(hiddenNames.size>0){
+    const notice=document.createElement('div');
+    notice.className='hidden-notice';
+    notice.innerHTML=`⚠️ ${hiddenNames.size} restaurant${hiddenNames.size>1?'s':''} masqué${hiddenNames.size>1?'s':''} — <button onclick="resetHidden()" style="background:none;border:none;color:inherit;font-weight:600;cursor:pointer;text-decoration:underline;font-family:inherit">Réafficher</button>`;
+    grid.appendChild(notice);
+  }
+
+  sorted.forEach(r=>{
+    const card=document.createElement('div');
+    card.className='card'+(favNames.has(r.n)?' fav':'');
+    card.onclick=()=>openModal(r);
+    const note=notes[r.n]||'';
+    card.innerHTML=`
+      ${favNames.has(r.n)?'<div class="card-fav">⭐</div>':''}
+      <div class="location-badge">${r.loc||''}</div>
+      <div class="card-emoji">${r.e}</div>
+      <div class="card-body">
+        <div class="card-name">${r.n}</div>
+        <div class="card-type">${r.t}</div>
+        ${(r.tags||[]).length?`<div class="card-tags">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
+        ${note?`<div class="card-note">💬 ${note}</div>`:''}
+        <div class="card-footer">
+          <div class="price">${priceStr(r.price)}</div>
+          <span class="badge ${r.wait}">${r.wait==='green'?'⚡':r.wait==='orange'?'⏳':'🐢'} ${r.waitLabel}</span>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+// ── RANDOM ────────────────────────────────────────────────────────────────
+// ── SOUND ─────────────────────────────────────────────────────────────────
+let audioCtx=null;
+function getCtx(){
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  return audioCtx;
+}
+function playTick(speed){
+  try{
+    const ctx=getCtx(),t=ctx.currentTime;
+    const buf=ctx.createBuffer(1,ctx.sampleRate*.035,ctx.sampleRate);
+    const data=buf.getChannelData(0);
+    for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,3);
+    const src=ctx.createBufferSource();src.buffer=buf;
+    const bp=ctx.createBiquadFilter();bp.type='bandpass';
+    bp.frequency.value=300+speed*1600;bp.Q.value=1.5;
+    const gain=ctx.createGain();
+    gain.gain.setValueAtTime(.3,t);gain.gain.exponentialRampToValueAtTime(.001,t+.035);
+    src.connect(bp);bp.connect(gain);gain.connect(ctx.destination);
+    src.start(t);src.stop(t+.04);
+  }catch(e){}
+}
+function playWin(){
+  try{
+    const ctx=getCtx(),now=ctx.currentTime;
+    [[523.25,0],[659.25,.09],[783.99,.18],[1046.5,.28]].forEach(([freq,delay])=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type='sine';osc.frequency.value=freq;
+      gain.gain.setValueAtTime(0,now+delay);
+      gain.gain.linearRampToValueAtTime(.2,now+delay+.01);
+      gain.gain.exponentialRampToValueAtTime(.001,now+delay+.8);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(now+delay);osc.stop(now+delay+.9);
+    });
+    const sub=ctx.createOscillator(),sg=ctx.createGain();
+    sub.type='sine';sub.frequency.value=130;
+    sg.gain.setValueAtTime(.25,now);sg.gain.exponentialRampToValueAtTime(.001,now+.22);
+    sub.connect(sg);sg.connect(ctx.destination);sub.start(now);sub.stop(now+.25);
+  }catch(e){}
+}
+
+// ── ROULETTE ANIMATION ─────────────────────────────────────────────────────
+let rouletteTimer=null,rouletteRunning=false;
+
+function pickRandom(){
+  const filtered=getFiltered();
+  if(!filtered.length||rouletteRunning)return;
+  rouletteRunning=true;
+
+  const overlay=document.getElementById('roulette-overlay');
+  const card=document.getElementById('roulette-card');
+  const bar=document.getElementById('r-bar');
+
+  // Reset card state
+  card.className='roulette-card';
+  document.getElementById('r-label').style.display='';
+  document.getElementById('r-bar').parentElement.style.display='';
+
+  overlay.classList.add('active');
+
+  let count=0;
+  const total=22+Math.floor(Math.random()*10);
+  const finalPick=filtered[Math.floor(Math.random()*filtered.length)];
+
+  function tick(){
+    count++;
+    // During spin: show random restaurant
+    const r=count<total ? filtered[Math.floor(Math.random()*filtered.length)] : finalPick;
+    document.getElementById('r-emoji').textContent=r.e;
+    document.getElementById('r-name').textContent=r.n;
+    document.getElementById('r-type').textContent=r.t;
+    bar.style.width=(count/total*100)+'%';
+
+    const speed=1-(count/total);
+    playTick(speed);
+
+    const delay=count<total*.55?55:count<total*.82?80+(count-total*.55)*13:160+(count-total*.82)*50;
+
+    if(count<total){
+      rouletteTimer=setTimeout(tick,delay);
+    } else {
+      // Final result
+      document.getElementById('r-label').style.display='none';
+      document.getElementById('r-bar').parentElement.style.display='none';
+      card.className='roulette-card final';
+      playWin();
+
+      // Replace bottom with actions
+      // Remove existing actions if any
+      const old=card.querySelector('.roulette-final-actions');
+      if(old)old.remove();
+
+      const actions=document.createElement('div');
+      actions.className='roulette-final-actions';
+      actions.innerHTML=`
+        <button class="roulette-action blue" onclick="openFromRoulette()">
+          <span class="ra-icon">📋</span><span class="ra-lbl">Détails</span>
+        </button>
+        <button class="roulette-action" onclick="reroll()">
+          <span class="ra-icon">🔄</span><span class="ra-lbl">Relancer</span>
+        </button>
+        <button class="roulette-action red" onclick="closeRoulette()">
+          <span class="ra-icon">✕</span><span class="ra-lbl">Fermer</span>
+        </button>`;
+      card.appendChild(actions);
+
+      // Highlight card in grid
+      setTimeout(()=>{
+        document.querySelectorAll('.card').forEach(c=>{
+          if(c.querySelector('.card-name')?.textContent===finalPick.n){
+            c.classList.add('highlighted');
+            setTimeout(()=>c.classList.remove('highlighted'),1400);
+          }
+        });
+      },200);
+
+      rouletteRunning=false;
+      window._rouletteResult=finalPick;
+    }
+  }
+  tick();
+}
+
+function openFromRoulette(){
+  closeRoulette();
+  if(window._rouletteResult)setTimeout(()=>openModal(window._rouletteResult),200);
+}
+function reroll(){
+  // Reset and relaunch
+  const card=document.getElementById('roulette-card');
+  card.className='roulette-card';
+  const old=card.querySelector('.roulette-final-actions');
+  if(old)old.remove();
+  document.getElementById('r-label').style.display='';
+  document.getElementById('r-bar').parentElement.style.display='';
+  document.getElementById('r-bar').style.width='0%';
+  rouletteRunning=false;
+  window._rouletteResult=null;
+  pickRandom();
+}
+function closeRoulette(){
+  clearTimeout(rouletteTimer);rouletteRunning=false;
+  document.getElementById('roulette-overlay').classList.remove('active');
+  const card=document.getElementById('roulette-card');
+  const old=card.querySelector('.roulette-final-actions');
+  if(old)old.remove();
+  document.getElementById('r-bar').style.width='0%';
+  document.getElementById('r-label').style.display='';
+  document.getElementById('r-bar').parentElement.style.display='';
+}
+
+// ── MODAL ─────────────────────────────────────────────────────────────────
+function openModal(r){
+  currentModal=r;
+  document.getElementById('modal-emoji').textContent=r.e;
+  document.getElementById('modal-name').textContent=r.n;
+  document.getElementById('modal-type').textContent=r.t+' · '+'€'.repeat(r.price);
+  document.getElementById('modal-desc').textContent=r.desc||'';
+  document.getElementById('modal-info').innerHTML=`
+    ${r.addr?`<div class="modal-info-row"><span class="icon">📍</span><span>${r.addr}</span></div>`:''}
+    ${r.hours?`<div class="modal-info-row"><span class="icon">🕐</span><span>${r.hours}</span></div>`:''}
+    <div class="modal-info-row"><span class="icon">${r.wait==='green'?'⚡':r.wait==='orange'?'⏳':'🐢'}</span><span>${r.waitLabel}</span></div>
+    ${r.loc?`<div class="modal-info-row"><span class="icon">📌</span><span>${r.loc}</span></div>`:''}
+  `;
+  document.getElementById('modal-note-input').value=notes[r.n]||'';
+  document.getElementById('modal-fav-btn').innerHTML=favNames.has(r.n)?SVG_STAR_FULL:SVG_STAR_EMPTY;
+  document.getElementById('modal-edit-btn').style.display=r.custom?'':'none';
+  document.getElementById('modal-overlay').classList.add('visible');
+  document.body.style.overflow='hidden';
+}
+
+function openMap(){
+  if(!currentModal)return;
+  const r=currentModal;
+  const query=encodeURIComponent(r.addr
+    ? `${r.n}, ${r.addr}`
+    : `${r.n}, Westfield Les 4 Temps, 15 Parvis de la Défense, 92800 Puteaux`);
+  window.open(`https://maps.apple.com/?q=${query}`,'_blank');
+}
+
+function shareModal(){
+  if(!currentModal)return;
+  const r=currentModal;
+  const waitIcons={green:'⚡',orange:'⏳',red:'🐢'};
+  const txt=`Ce midi, je te propose de déjeuner ici 👇\n\n${r.e} ${r.n}\n📍 ${r.loc||'Les Quatre Temps'}\n🍽️ ${r.t} · ${'€'.repeat(r.price)}\n${waitIcons[r.wait]||''} Attente : ${r.waitLabel}\n⏰ ${r.hours||''}\n\n${r.desc||''}\n\n— Roulemidi 🎲`;
+  if(navigator.share){
+    navigator.share({title:r.n,text:txt}).catch(()=>{});
+  } else {
+    navigator.clipboard&&navigator.clipboard.writeText(txt);
+    alert('Copié dans le presse-papier !');
+  }
+}
+
+function editModal(){
+  if(currentModal&&currentModal.custom)openEditRestaurant(currentModal);
+}
+function closeModal(e){
+  if(e&&e.target!==document.getElementById('modal-overlay')&&!e.target.classList.contains('modal-close'))return;
+  document.getElementById('modal-overlay').classList.remove('visible');
+  document.body.style.overflow='';
+  currentModal=null;
+}
+function saveModalNote(){
+  if(!currentModal)return;
+  const v=document.getElementById('modal-note-input').value.trim();
+  if(v)notes[currentModal.n]=v;else delete notes[currentModal.n];
+  persist();render();
+}
+const SVG_STAR_EMPTY=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+const SVG_STAR_FULL=`<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+
+function toggleModalFav(){
+  if(!currentModal)return;
+  favNames.has(currentModal.n)?favNames.delete(currentModal.n):favNames.add(currentModal.n);
+  document.getElementById('modal-fav-btn').innerHTML=favNames.has(currentModal.n)?SVG_STAR_FULL:SVG_STAR_EMPTY;
+  persist();render();
+}
+function exclModal(){
+  if(!currentModal)return;
+  hiddenNames.add(currentModal.n);persist();
+  closeModal();render();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// ── ADD ───────────────────────────────────────────────────────────────────
+// ── ADD EDITOR ────────────────────────────────────────────────────────────
+const EMOJI_PRESETS=['🍽️','🍔','🍕','🍜','🍣','🥗','🥙','🥞','🥐','🍗','🥩','🍝','☕','🍺','🧆','🥣','🌯','🍱'];
+let addEmoji='🍽️';
+let addPrice=1;
+let addWait='green';
+let editingName=null; // nom du resto en cours d'édition (null = nouveau)
+
+function initAddForm(){
+  // Emoji picker
+  const picker=document.getElementById('emoji-picker');
+  picker.innerHTML=EMOJI_PRESETS.map(e=>
+    `<div class="emoji-opt${e===addEmoji?' selected':''}" onclick="selectEmoji('${e}')">${e}</div>`
+  ).join('');
+  // Custom emoji input
+  const customInp=document.getElementById('add-emoji-custom');
+  customInp.value='';
+  customInp.oninput=()=>{
+    const v=customInp.value.trim();
+    if(v){addEmoji=v;document.querySelectorAll('.emoji-opt').forEach(x=>x.classList.remove('selected'));}
+  };
+  // Category select
+  const sel=document.getElementById('add-type');
+  sel.innerHTML=CATS.filter(c=>c!=='Tous').map(c=>`<option value="${c}">${c}</option>`).join('');
+  sel.value='Mes ajouts';
+}
+
+function selectEmoji(e){
+  addEmoji=e;
+  document.querySelectorAll('.emoji-opt').forEach(x=>x.classList.toggle('selected',x.textContent===e));
+  document.getElementById('add-emoji-custom').value='';
+}
+function selectPrice(p){
+  addPrice=p;
+  document.querySelectorAll('.price-opt').forEach(x=>x.classList.toggle('selected',+x.dataset.price===p));
+}
+function selectWait(w){
+  addWait=w;
+  document.querySelectorAll('.wait-opt').forEach(x=>{
+    x.className='wait-opt'+(x.dataset.wait===w?' sel-'+w:'');
+  });
+}
+
+function toggleAdd(){
+  addOpen=!addOpen;
+  if(addOpen){
+    editingName=null;
+    addEmoji='🍽️';addPrice=1;addWait='green';
+    initAddForm();
+    // Clear fields
+    ['add-name','add-tags','add-loc','add-hours','add-desc','add-note'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el)el.value='';
+    });
+    document.getElementById('add-pop').classList.add('on');
+    document.getElementById('add-overlay').classList.add('on');
+    setTimeout(()=>document.getElementById('add-name').focus(),80);
+  } else {
+    closeAdd();
+  }
+}
+
+function openEditRestaurant(r){
+  // Open add form pre-filled with existing restaurant data
+  editingName=r.n;
+  addEmoji=r.e||'🍽️';
+  addPrice=r.price||1;
+  addWait=r.wait||'green';
+  initAddForm();
+  // Set emoji selection
+  selectEmoji(addEmoji);
+  document.getElementById('add-name').value=r.n;
+  const typeEl=document.getElementById('add-type');
+  if([...typeEl.options].some(o=>o.value===r.t))typeEl.value=r.t;
+  document.getElementById('add-tags').value=(r.tags||[]).join(', ');
+  document.getElementById('add-loc').value=r.loc||'';
+  document.getElementById('add-hours').value=r.hours||'';
+  document.getElementById('add-desc').value=r.desc||'';
+  document.getElementById('add-note').value=notes[r.n]||'';
+  selectPrice(addPrice);selectWait(addWait);
+  document.getElementById('add-pop').classList.add('on');
+  document.getElementById('add-overlay').classList.add('on');
+  // Update title
+  document.querySelector('.add-pop .pop-title').firstChild.textContent='Modifier le restaurant';
+  closeModal();
+}
+
+function closeAdd(){
+  addOpen=false;editingName=null;
+  document.getElementById('add-pop').classList.remove('on');
+  document.getElementById('add-overlay').classList.remove('on');
+  document.querySelector('.add-pop .pop-title').firstChild.textContent='Ajouter un restaurant';
+}
+
+function doAdd(){
+  const name=document.getElementById('add-name').value.trim();
+  if(!name)return;
+  // Custom emoji override
+  const customVal=document.getElementById('add-emoji-custom').value.trim();
+  if(customVal)addEmoji=customVal;
+
+  const tags=document.getElementById('add-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  const loc=document.getElementById('add-loc').value.trim();
+  const hours=document.getElementById('add-hours').value.trim();
+  const desc=document.getElementById('add-desc').value.trim();
+  const note=document.getElementById('add-note').value.trim();
+  const type=document.getElementById('add-type').value;
+  const waitLabels={green:'Rapide',orange:'Moyen',red:'Lent'};
+
+  if(editingName){
+    // Edit existing
+    const idx=customRests.findIndex(r=>r.n===editingName);
+    if(idx>=0){
+      customRests[idx]={n:name,e:addEmoji,t:type,tags:tags.length?tags:['Ajouté'],
+        price:addPrice,wait:addWait,waitLabel:waitLabels[addWait],
+        loc,desc,hours,addr:loc,custom:true};
+    }
+    // Update note & hidden ref if name changed
+    if(editingName!==name){
+      if(notes[editingName]){notes[name]=notes[editingName];delete notes[editingName];}
+      if(hiddenNames.has(editingName)){hiddenNames.delete(editingName);hiddenNames.add(name);}
+      if(favNames.has(editingName)){favNames.delete(editingName);favNames.add(name);}
+    }
+  } else {
+    // New restaurant — check duplicate
+    if([...BASE,...customRests].find(r=>r.n.toLowerCase()===name.toLowerCase())){
+      const inp=document.getElementById('add-name');
+      inp.style.borderColor='var(--red-text)';
+      setTimeout(()=>inp.style.borderColor='',1000);
+      return;
+    }
+    customRests.push({n:name,e:addEmoji,t:type,tags:tags.length?tags:['Ajouté'],
+      price:addPrice,wait:addWait,waitLabel:waitLabels[addWait],
+      loc,desc,hours,addr:loc,custom:true});
+  }
+  if(note)notes[name]=note; else if(editingName)delete notes[editingName];
+
+  persist();closeAdd();render();
+}
+
+// ── RESET ─────────────────────────────────────────────────────────────────
+function resetHidden(){hiddenNames.clear();persist();render();}
+function resetAll(){
+  hiddenNames.clear();customRests=[];
+  save('4t_custom',[]);save('4t_hidden',[]);
+  render();
+}
+
+// ── CHANGELOG ─────────────────────────────────────────────────────────────
+function openChangelog(){
+  document.getElementById('cl-body').innerHTML=CHANGELOG.map(cl=>`
+    <div class="cl-version">
+      <div class="cl-vtag">
+        <span class="cl-vnum">${cl.v}</span>
+        ${cl.latest?'<span class="cl-vbadge">ACTUEL</span>':''}
+        <span class="cl-vdate">${cl.date}</span>
+      </div>
+      <ul class="cl-items">${cl.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+    </div>`).join('')
+  + `<div style="margin-top:20px;padding-top:16px;border-top:.5px solid var(--sep);text-align:center;font-size:12px;color:var(--text3)">
+      Fait avec ❤️ par <span style="color:var(--text2);font-weight:600">Clément L.</span>
+    </div>`;
+  document.getElementById('cl-pop').classList.add('on');
+  document.getElementById('pop-overlay').classList.add('on');
+}
+function closePop(){
+  document.getElementById('cl-pop').classList.remove('on');
+  document.getElementById('pop-overlay').classList.remove('on');
+}
+
+// ── INSTALL BANNER ────────────────────────────────────────────────────────
+(function(){
+  // Show only on iOS Safari, not already installed as PWA, not already dismissed
+  const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  const isStandalone=window.navigator.standalone===true;
+  const dismissed=localStorage.getItem('roulemidi_banner_dismissed');
+  if(isIOS && !isStandalone && !dismissed){
+    document.getElementById('install-banner').style.display='block';
+  }
+})();
+function closeBanner(){
+  document.getElementById('install-banner').style.display='none';
+  localStorage.setItem('roulemidi_banner_dismissed','1');
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+setTheme(theme);
+initFilters();
+render();
+</script>
+
+<script>
+if('serviceWorker' in navigator){
+  const sw=`
+self.addEventListener('install',e=>self.skipWaiting());
+self.addEventListener('activate',e=>clients.claim());
+self.addEventListener('fetch',e=>{
+  e.respondWith(caches.open('roulemidi-v2').then(cache=>
+    cache.match(e.request).then(cached=>{
+      const fetched=fetch(e.request).then(r=>{cache.put(e.request,r.clone());return r}).catch(()=>{});
+      return cached||fetched;
+    })
+  ));
+});`;
+  const blob=new Blob([sw],{type:'application/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+}
+</script>
+</body>
+</html>
